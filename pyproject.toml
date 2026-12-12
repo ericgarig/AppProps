@@ -1,16 +1,27 @@
-[tool.poetry]
+[project]
 name = "app-props"
 version = "1.0.2"
 description = "Utility to retrieve properties from a configuration yaml file"
-authors = ["Erik Shagdar <erik.shagdar@gmail.com>"]
+authors = [{ name = "Erik Shagdar", email = "erik.shagdar@gmail.com" }]
 license = "MIT"
 readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "PyYAML>=6.0.1,<7",
+]
 
-[tool.poetry.dependencies]
-python = "^3.11"
-PyYAML = "^6.0.1"
-
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "ruff>=0.17",
+]
 
 [build-system]
-requires = ["poetry-core"]
-build-backend = "poetry.core.masonry.api"
+requires = ["uv_build>=0.13,<0.14"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 120
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
